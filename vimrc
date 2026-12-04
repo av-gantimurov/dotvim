@@ -7,6 +7,8 @@ set expandtab              " Use spaces instead of tabs.
 set softtabstop =4         " Tab key indents by 4 spaces.
 set shiftwidth  =4         " >> indents by 4 spaces.
 set shiftround             " >> indents to next multiple of 'shiftwidth'.
+" set clipboard=unnamed
+set clipboard=
 
 set autoread                " Reload buffer if detected changes via external
                             " command. Used with checktime
@@ -127,7 +129,8 @@ if exists('*minpac#init')
     call minpac#add('ConradIrwin/vim-bracketed-paste')
     call minpac#add('sunaku/vim-dasht')
     call minpac#add('vim-airline/vim-airline')
-    call minpac#add('lyokha/vim-xkbswitch')
+    call minpac#add('brglng/vim-im-select')
+    " call minpac#add('lyokha/vim-xkbswitch')
 
     " minpac utility commands
     command! PackUpdate call minpac#update()
@@ -250,8 +253,7 @@ endif
 let g:netrw_winsize = 30
 
 let g:ale_linters = {
-\   'rust': ['cargo', 'rls'],
-\   'yara': ['yarax'],
+\   'rust': ['cargo', 'rls']
 \}
 
 let g:ale_rust_rls_toolchain = 'stable'
@@ -263,79 +265,8 @@ let g:ale_fixers = {
 let g:ale_fix_on_save = 1
 
 
-" let g:XkbSwitchEnabled = 1
-" let g:XkbSwitchNLayout = 'us'
-let g:XkbSwitchKeymapNames = {'Russian' : 'ru'}
-
 let $BASH_ENV = "~/.bash_aliases"
 
-
-if !exists('g:airline_symbols')
-    let g:airline_symbols = {}
-endif
-
-" unicode symbols
-" let g:airline_left_sep = '»'
-" let g:airline_left_sep = '▶'
-" let g:airline_right_sep = '«'
-" let g:airline_right_sep = '◀'
-" let g:airline_symbols.colnr = ' ㏇:'
-" let g:airline_symbols.colnr = ' ℅:'
-" let g:airline_symbols.crypt = '🔒'
-" let g:airline_symbols.linenr = '☰'
-" let g:airline_symbols.linenr = ' ␊:'
-" let g:airline_symbols.linenr = ' ␤:'
-" let g:airline_symbols.linenr = '¶'
-" let g:airline_symbols.maxlinenr = ''
-" let g:airline_symbols.maxlinenr = '㏑'
-" let g:airline_symbols.branch = '⎇'
-" let g:airline_symbols.paste = 'ρ'
-" let g:airline_symbols.paste = 'Þ'
-" let g:airline_symbols.paste = '∥'
-" let g:airline_symbols.spell = 'Ꞩ'
-" let g:airline_symbols.notexists = 'Ɇ'
-" let g:airline_symbols.notexists = '∄'
-" let g:airline_symbols.whitespace = 'Ξ'
-
-" powerline symbols
-let g:airline_left_sep = ''
-let g:airline_left_alt_sep = ''
-let g:airline_right_sep = ''
-let g:airline_right_alt_sep = ''
-let g:airline_symbols.branch = ''
-let g:airline_symbols.colnr = ' ℅:'
-let g:airline_symbols.readonly = ''
-let g:airline_symbols.linenr = ' :'
-let g:airline_symbols.maxlinenr = '☰ '
-let g:airline_symbols.dirty='⚡'
-
-let g:airline_powerline_fonts = 1 "Включить поддержку Powerline шрифтов
-" let g:airline#extensions#keymap#enabled = 0 "Не показывать текущий маппинг
-" let g:airline_section_z = "\ue0a1:%l/%L Col:%c" "Кастомная графа положения курсора
-let g:Powerline_symbols='unicode' "Поддержка unicode
-" let g:airline#extensions#xkblayout#enabled = 0 "Про это позже расскажу
-let g:airline#extensions#xkblayout#short_codes = {
-\ 'English (US)': 'US',
-\ 'Russian': 'RU',
-\}
-
-let g:airline_mode_map = {
-    \ '__'     : '-',
-    \ 'c'      : 'C',
-    \ 'i'      : 'I',
-    \ 'ic'     : 'I',
-    \ 'ix'     : 'I',
-    \ 'n'      : 'N',
-    \ 'multi'  : 'M',
-    \ 'ni'     : 'N',
-    \ 'no'     : 'N',
-    \ 'R'      : 'R',
-    \ 'Rv'     : 'R',
-    \ 's'      : 'S',
-    \ 'S'      : 'S',
-    \ ''     : 'S',
-    \ 't'      : 'T',
-    \ 'v'      : 'V',
-    \ 'V'      : 'V',
-    \ ''     : 'V',
-    \ }
+" Plugin configuration
+source ~/.vim/config/im-select.vim
+source ~/.vim/config/airline.vim

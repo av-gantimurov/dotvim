@@ -1,1 +1,1 @@
-setlocal makeprg=yr\ scan\ -r\ %\ .
+setlocal makeprg=yara\ -s\ %\ .
